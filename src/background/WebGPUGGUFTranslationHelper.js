@@ -5,6 +5,8 @@ import wllamaWasm from '@wllama/wllama/esm/wasm/wllama.wasm';
 
 const HY_MT2_LANGUAGES = ['ar', 'bn', 'bo', 'cs', 'de', 'en', 'es', 'fa', 'fr', 'gu', 'he', 'hi', 'id', 'it', 'ja', 'kk', 'km', 'ko', 'mn', 'mr', 'ms', 'my', 'nl', 'pl', 'pt', 'ru', 'ta', 'te', 'th', 'tl', 'tr', 'ug', 'uk', 'ur', 'vi', 'yue', 'zh', 'zh-Hant'];
 
+const MOBILE_LLM_LANGUAGES = ['ar', 'de', 'en', 'es', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'pt', 'ru', 'th', 'tr', 'vi', 'zh'];
+
 const RECOMMENDED_MODELS = [
     {
         id: 'hy-mt2-1.8b-q4-k-m',
@@ -38,7 +40,51 @@ const RECOMMENDED_MODELS = [
         to: HY_MT2_LANGUAGES,
         contextLength: 2048,
         generation: {max_tokens: 512, temperature: 0.1, top_p: 0.9}
-    }
+    },
+    {
+        id: 'gemma-3-1b-it-q4-k-m',
+        shortName: 'Gemma 3 1B IT Q4_K_M',
+        repo: 'unsloth/gemma-3-1b-it-GGUF',
+        file: 'gemma-3-1b-it-Q4_K_M.gguf',
+        url: 'https://huggingface.co/unsloth/gemma-3-1b-it-GGUF/resolve/main/gemma-3-1b-it-Q4_K_M.gguf',
+        from: MOBILE_LLM_LANGUAGES,
+        to: MOBILE_LLM_LANGUAGES,
+        contextLength: 2048,
+        generation: {max_tokens: 512, temperature: 0.1, top_p: 0.9}
+    },
+    {
+        id: 'qwen3-0.6b-q8-0',
+        shortName: 'Qwen3 0.6B Q8_0',
+        repo: 'Qwen/Qwen3-0.6B-GGUF',
+        file: 'Qwen3-0.6B-Q8_0.gguf',
+        url: 'https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q8_0.gguf',
+        from: MOBILE_LLM_LANGUAGES,
+        to: MOBILE_LLM_LANGUAGES,
+        contextLength: 2048,
+        generation: {max_tokens: 512, temperature: 0.1, top_p: 0.9}
+    },
+    {
+        id: 'qwen3-1.7b-q8-0',
+        shortName: 'Qwen3 1.7B Q8_0',
+        repo: 'Qwen/Qwen3-1.7B-GGUF',
+        file: 'Qwen3-1.7B-Q8_0.gguf',
+        url: 'https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/resolve/main/Qwen3-1.7B-Q8_0.gguf',
+        from: MOBILE_LLM_LANGUAGES,
+        to: MOBILE_LLM_LANGUAGES,
+        contextLength: 2048,
+        generation: {max_tokens: 512, temperature: 0.1, top_p: 0.9}
+    },
+    {
+        id: 'gemma-4-e2b-it-q4-k-m',
+        shortName: 'Gemma 4 E2B IT Q4_K_M',
+        repo: 'unsloth/gemma-4-E2B-it-GGUF',
+        file: 'gemma-4-E2B-it-Q4_K_M.gguf',
+        url: 'https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/resolve/main/gemma-4-E2B-it-Q4_K_M.gguf',
+        from: MOBILE_LLM_LANGUAGES,
+        to: MOBILE_LLM_LANGUAGES,
+        contextLength: 2048,
+        generation: {max_tokens: 512, temperature: 0.1, top_p: 0.9}
+    },
 ];
 
 const DEFAULT_GENERATION_OPTIONS = {
