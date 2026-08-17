@@ -2,6 +2,7 @@ import compat from '../shared/compat.js';
 import { product } from '../shared/func.js';
 import TLTranslationHelper from './TLTranslationHelper.js';
 import WASMTranslationHelper from './WASMTranslationHelper.js';
+import WebGPUGGUFTranslationHelper from './WebGPUGGUFTranslationHelper.js';
 import Recorder from './Recorder.js';
 import preferences from '../shared/preferences.js';
 
@@ -333,7 +334,8 @@ function updateMenuItems({data, target: {state}}) {
 // Supported translation providers
 const providers = {
     'translatelocally': TLTranslationHelper,
-    'wasm': WASMTranslationHelper
+    'wasm': WASMTranslationHelper,
+    'webgpu-gguf': WebGPUGGUFTranslationHelper
 };
 
 // State per tab

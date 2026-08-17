@@ -13,6 +13,8 @@ const globalState = preferences.view({
 
 const localState = {
 	translateLocallyAvailable: false,
+	webgpuAvailable: Boolean(navigator.gpu),
+	webgpuGGUFModels: '',
 	get benchmarkURL() {
 		return compat.runtime.getURL('benchmark.html');
 	}
@@ -26,6 +28,18 @@ globalState.addListener(render);
 // Store value if we changed it on the options page
 addBoundElementListeners(document.body, (key, value) => {
 	preferences.set(key, value);
+});
+
+const webgpuGGUFModels = document.getElementById('webgpu-gguf-models');
+
+preferences.get('options', {}).then(options => {
+	webgpuGGUFModels.value = JSON.stringify(options.webgpuGGUFModels || [], null, 2);
+});
+
+webgpuGGUFModels.addEventListener('change', async () => {
+	const options = await preferences.get('options', {});
+	options.webgpuGGUFModels = JSON.parse(webgpuGGUFModels.value || '[]');
+	await preferences.set('options', options);
 });
 
 function canTranslateLocally() {
